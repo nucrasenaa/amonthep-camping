@@ -34,11 +34,9 @@ function ProductCard({ product, onOpen, featured = false }: { product: Product; 
           <span className="product-card-open">ดูรายละเอียด <Icon name="arrow" /></span>
         </span>
         <span className="product-card-body">
-          <span className="product-card-brand">{product.brand || 'Amonthep Camping'}</span>
           <span className="product-card-title">{product.name}</span>
           <span className="product-card-foot">
             <span className="product-card-price">฿{formatPrice(product.price)}</span>
-            {product.listPrice > product.price ? <del>฿{formatPrice(product.listPrice)}</del> : null}
           </span>
         </span>
       </button>
@@ -73,10 +71,8 @@ function ProductDialog({ product, onClose }: { product: Product; onClose: () => 
             <p className="dialog-category">{product.categoryLabel}</p>
             <h2 id="product-dialog-title">{product.name}</h2>
             {product.englishName ? <p className="dialog-english">{product.englishName}</p> : null}
-            <p className="dialog-brand">{product.brand}</p>
             <dl className="detail-list">
               <div><dt>ราคา</dt><dd>฿{formatPrice(product.price)}</dd></div>
-              {product.listPrice > product.price ? <div><dt>ราคาปกติ</dt><dd><del>฿{formatPrice(product.listPrice)}</del></dd></div> : null}
               <div><dt>สี / รายละเอียด</dt><dd>{product.color || 'ดูรายละเอียดกับร้าน'}</dd></div>
               <div><dt>หมวดสินค้า</dt><dd>{product.categoryLabel}</dd></div>
             </dl>
@@ -103,7 +99,7 @@ export default function AmonthepCamping() {
 
   const visibleProducts = useMemo(() => products.filter((product) => {
     const categoryMatches = activeFilter === 'all' || product.category === activeFilter;
-    const textMatches = !normalized || [product.name, product.englishName, product.brand, product.color, product.categoryLabel].join(' ').toLowerCase().includes(normalized);
+    const textMatches = !normalized || [product.name, product.englishName, product.color, product.categoryLabel].join(' ').toLowerCase().includes(normalized);
     return categoryMatches && textMatches;
   }), [activeFilter, normalized]);
 
@@ -143,7 +139,7 @@ export default function AmonthepCamping() {
           </div>
           <figure className="hero-media">
             <img src={heroProduct.image} alt={heroProduct.name} fetchPriority="high" loading="eager" />
-            <figcaption><span>{heroProduct.categoryLabel}</span><span>{heroProduct.brand}</span></figcaption>
+            <figcaption><span>{heroProduct.categoryLabel}</span><span>ภาพสินค้าจริง</span></figcaption>
           </figure>
         </div>
       </section>

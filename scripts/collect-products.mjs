@@ -92,6 +92,11 @@ function withoutBrand(text, brand) {
     .trim();
 }
 
+function demoPrice(index) {
+  const prices = [390, 450, 490, 350, 300, 420, 500, 590, 690, 790, 890, 990, 1090, 1190, 1290, 1390, 1490];
+  return prices[index % prices.length];
+}
+
 function toRecord(product, page, index) {
   const id = product.id || product.objectID || page.category + '-' + index;
   const brand = product.brand_name || '';
@@ -99,15 +104,11 @@ function toRecord(product, page, index) {
   const imageUrl = imagePath.startsWith('http')
     ? imagePath
     : 'https://assets.central.co.th/' + imagePath;
-  const salePrice = Number(product.final_price || product.price || 0);
-  const listPrice = Number(product.price || 0);
   return {
     id,
     name: withoutBrand(product.name_th || product.name_en || 'สินค้าแคมป์ปิ้ง', brand),
     englishName: withoutBrand((product.name_en || '').replace(/\s+/g, ' ').trim(), brand),
-    brand,
-    price: salePrice,
-    listPrice: listPrice > salePrice ? listPrice : 0,
+    price: demoPrice(index),
     color: product.color_group_th || product.color_th || '',
     image: '/products/' + id + '.webp',
     source: 'https://www.central.co.th/th/' + (product.url_key || ''),
@@ -169,9 +170,7 @@ const typeShape = [
   '  id: string;',
   '  name: string;',
   '  englishName: string;',
-  '  brand: string;',
   '  price: number;',
-  '  listPrice: number;',
   '  color: string;',
   '  image: string;',
   '  source: string;',
