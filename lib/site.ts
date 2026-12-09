@@ -13,5 +13,5 @@ export const siteMetadata = {
   description: 'แคตตาล็อกอุปกรณ์แคมป์ปิ้ง เต็นท์ โต๊ะสนาม เก้าอี้สนาม โคมไฟ ถุงนอน และอุปกรณ์ปิกนิกจากอมรเทพ แคมป์ปิ้ง',
 };
 
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://amonthep-camping.com';
 
