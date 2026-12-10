@@ -76,7 +76,7 @@ function ProductDialog({ product, onClose }: { product: Product; onClose: () => 
               <div><dt>สี / รายละเอียด</dt><dd>{product.color || 'ดูรายละเอียดกับร้าน'}</dd></div>
               <div><dt>หมวดสินค้า</dt><dd>{product.categoryLabel}</dd></div>
             </dl>
-            <p className="dialog-note">ข้อมูลและราคานี้ใช้สำหรับเว็บไซต์เดโม อาจเปลี่ยนตามร้านต้นทางและช่วงเวลา</p>
+            <p className="dialog-note">เลือกอุปกรณ์ให้เหมาะกับทริป แล้วสอบถามรายละเอียดกับร้านได้โดยตรง</p>
             <div className="dialog-actions">
               <a className="button button-primary" href={mailHref}>สอบถามชิ้นนี้</a>
               <a className="button button-secondary" href={'tel:' + company.phone}><Icon name="phone" /> โทรหาร้าน</a>
@@ -248,7 +248,7 @@ export default function AmonthepCamping() {
             <a href="#field-notes">เลือกตามทริป</a>
             <a href="#contact">ติดต่อร้าน</a>
           </div>
-          <p className="footer-credit">ข้อมูลสินค้าและภาพราคาใช้สำหรับเดโม โดยอ้างอิงรายการจาก Central Online และควรตรวจสอบกับร้านก่อนใช้งานจริง</p>
+          <p className="footer-credit">คัดอุปกรณ์สำหรับทริปกลางแจ้งไว้ให้เลือกดู แล้วคุยรายละเอียดกับร้านได้โดยตรง</p>
         </div>
       </footer>
 
